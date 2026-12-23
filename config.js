@@ -12,6 +12,12 @@ window.SITE = {
   favoritos: ["Mantequilla de maní", "Leche en polvo"],
   /* Lo que se recomienda en cada tamaño: [fruta fresca, secos, aderezos] */
   sugerencias: { infantil: [1, 1, 1], pequeno: [2, 1, 1], bowl: [2, 2, 1], grande: [2, 2, 2] },
+  /* Zonas de envío para el aviso del mapa: centro y radio aproximado en kilómetros */
+  zonasEnvio: [
+    { nombre: "Riobamba", centro: [-1.6717, -78.6575], km: 7.5 },
+    { nombre: "Guano", centro: [-1.6078, -78.6400], km: 3.5 },
+    { nombre: "Chambo", centro: [-1.7321, -78.5951], km: 3 },
+  ],
   precioEmpaque: 0.25,
   precioToppingAdicional: 0.5,
 

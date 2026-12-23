@@ -163,8 +163,24 @@
             <legend><span class="num">5</span>Resumen y pago</legend>
             <div class="recibo" id="recibo" aria-live="polite"></div>
             <button type="button" class="botao botao--secundario otro" id="otro">Agregar otro vaso</button>
+            <div class="envio" id="envio" role="group" aria-labelledby="t-envio">
+              <p class="envio-t" id="t-envio">Datos de entrega</p>
+              <div class="envio-persona">
+                <div class="campo"><label for="envio-nombre">Nombre de quien recibe</label><input id="envio-nombre" type="text" maxlength="80" autocomplete="name" required aria-describedby="envio-falta"></div>
+                <div class="campo"><label for="envio-tel">Teléfono de quien recibe</label><input id="envio-tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="099 123 4567" required aria-describedby="envio-falta"></div>
+              </div>
+              <p class="envio-sub">Ubicación <small>Opcional</small></p>
+              <div class="envio-botones"><button type="button" class="botao botao--secundario" id="envio-gps">Usar mi ubicación</button><button type="button" class="botao botao--secundario" id="envio-mano">Elegir en el mapa</button></div>
+              <p class="envio-estado" id="envio-estado" role="status"></p>
+              <div class="envio-mapa" id="envio-mapa" hidden></div>
+              <p class="envio-zona" id="envio-zona" role="status" hidden>Este punto parece estar fuera de Riobamba, Guano y Chambo. Puedes enviar el pedido y te confirmamos por WhatsApp si llegamos.</p>
+              <button type="button" class="link envio-quitar" id="envio-quitar" hidden>Quitar mi ubicación</button>
+              <div class="campo"><label for="envio-ref" id="envio-ref-t">Dirección y referencia</label><input id="envio-ref" type="text" maxlength="200" autocomplete="off" placeholder="Calle, número, casa blanca" aria-describedby="envio-falta"></div>
+              <p class="nota">Tus datos solo se agregan a tu mensaje de WhatsApp. Esta página no los guarda.</p>
+            </div>
             <p class="pago"><strong>Pago por transferencia.</strong> Te enviamos las cuentas de los bancos por WhatsApp.</p>
             <p class="aviso"><strong>Se abrirá WhatsApp con tu pedido escrito.</strong> El costo del envío lo pagas tú, aparte.</p>
+            <p class="envio-falta" id="envio-falta" role="alert"></p>
             <a class="botao botao--grande" id="enviar" href="https://wa.me/593969148327?text=%C2%A1Hola%2C%20R%C3%ADo%20A%C3%A7a%C3%AD%21%20Vengo%20de%20su%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta%3A" target="_blank" rel="noopener">Enviar pedido al WhatsApp de Río Açaí</a>
           </fieldset>
         </div>
@@ -257,6 +273,7 @@
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="pedido.js"></script>
+<script src="ubicacion.js"></script>
 <script src="giro.js"></script>
 </body>
 </html>

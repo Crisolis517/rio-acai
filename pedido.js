@@ -38,6 +38,21 @@
   }
   const bebidas = () => [...f.querySelectorAll("[name=bebida]:checked")].map((i) => [`${i.dataset.nombre} ${marcado("temp-" + i.value).value}`, +i.dataset.precio]);
 
+  /* Datos de entrega: nombre, teléfono y ubicación en el mapa o dirección escrita */
+  const CAMPOS = ["envio-nombre", "envio-tel", "envio-ref"];
+  let intento = false;
+  function revisar() {
+    const [nom, tel, ref] = CAMPOS.map((id) => $(id).value.trim()), n = tel.replace(/\D/g, "").length;
+    const mal = [nom.length < 2, n < 9 || n > 15, !window.ENVIO && ref.length < 4];
+    CAMPOS.forEach((id, i) => { $(id).closest(".campo").classList.toggle("erro", mal[i]); $(id).setAttribute("aria-invalid", String(mal[i])); });
+    const falta = ["tu nombre", tel ? "un teléfono completo" : "tu teléfono", "tu ubicación o dirección"].filter((_, i) => mal[i]);
+    const texto = falta.length ? `Falta ${falta.length > 1 ? falta.slice(0, -1).join(", ") + " y " + falta.at(-1) : falta[0]}.` : "";
+    if ($("envio-falta").textContent !== texto) $("envio-falta").textContent = texto;
+    const primero = CAMPOS.find((_, i) => mal[i]), aviso = $("envio-falta");
+    if (primero && aviso.previousElementSibling !== $(primero)) $(primero).after(aviso); // el aviso va bajo el campo que falta
+    return primero;
+  }
+
   function pintarRecibo(vasos, beb, total) {
     const r = $("recibo"); r.textContent = "";
     vasos.forEach((v, i) => {
@@ -89,7 +104,14 @@
       x.lineas.slice(1).forEach(([t, p]) => msj.push(`${t} (${dinero(p)})`));
     });
     if (beb.length) msj.push("", ...beb.map(([t, p]) => `${t} (${dinero(p)})`));
-    msj.push("", `*Total sin envío: ${dinero(total)}*`, "Pago por transferencia. El envío lo pago aparte.", "Mi nombre y dirección de envío:");
+    msj.push("", `*Total sin envío: ${dinero(total)}*`, "Pago por transferencia. El envío lo pago aparte.");
+    const envio = window.ENVIO, [nom, tel, ref] = CAMPOS.map((id) => $(id).value.trim());
+    msj.push("", "*Datos de entrega*", `Nombre: ${nom}`, `Teléfono: ${tel}`);
+    if (envio) msj.push(`Ubicación: ${envio.enlace}`);
+    if (ref) msj.push(`${envio ? "Referencia" : "Dirección"}: ${ref}`);
+    if (envio && !envio.dentro) msj.push("El punto está fuera de la zona de envío. ¿Llegan hasta aquí?");
+    $("envio-ref-t").textContent = envio ? "Referencia (opcional)" : "Dirección y referencia";
+    if (intento) revisar();
     $("enviar").href = `https://wa.me/${S.whatsapp.numero}?text=${encodeURIComponent(msj.join("\n"))}`;
   }
 
@@ -98,6 +120,12 @@
     if (i.name === "topping") orden = i.checked ? [...orden, i.value] : orden.filter((t) => t !== i.value);
     if (i.name === "proteina" && i.checked) f.querySelectorAll("[name=proteina]").forEach((o) => { if (o !== i) o.checked = false; });
     actualizar();
+  });
+  CAMPOS.forEach((id) => $(id).addEventListener("input", actualizar));
+  $("enviar").addEventListener("click", (e) => {
+    intento = true; const primero = revisar();
+    if (!primero) return;
+    e.preventDefault(); $(primero).focus({ preventScroll: true }); $(primero).scrollIntoView({ block: "center" });
   });
   $("otro").addEventListener("click", () => {
     listos.push(leer()); orden = [];
