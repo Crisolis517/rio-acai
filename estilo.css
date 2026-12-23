@@ -782,3 +782,10 @@ html:not(.js) :is(.etapas, .paso-n, .atras, #siguiente, .resumen-texto, .mini) {
 @media (min-width: 761px) and (max-width: 1100px) {
   .armador[data-paso="2"] .vista { display: none; } .armador[data-paso="2"] .pasos { grid-column: 1 / -1; } .armador[data-paso="2"] .mini { display: block; }
 }
+
+/* Vaso que gira: título, vaso y control en una sola pantalla */
+.giro-centro { display: grid; justify-items: center; text-align: center; }
+.giro-centro h2 { margin-bottom: var(--e4); font-size: clamp(28px, 3.4vw, 48px); }
+.giro-centro .giro { width: min(100%, 520px, calc((100svh - var(--topo) - 220px) * .75)); max-height: none; }
+.giro-centro .nota { margin: var(--e2) 0 0; font-size: 15px; }
+.giro-centro .giro-control { width: min(100%, 360px); margin: var(--e2) 0 0; gap: 0; }

@@ -240,10 +240,6 @@
   const dentro = () => { const r = f.getBoundingClientRect(); raiz.classList.toggle("en-pedido", r.top < 90 && r.bottom > innerHeight * 0.6); };
   addEventListener("scroll", dentro, { passive: true }); addEventListener("resize", dentro); dentro();
 
-  document.getElementById("giro-pedir")?.addEventListener("click", () => {
-    Object.assign(vasos[activo], { tam: "grande", base: "miti", ok: false }); paso = 1; mostrar();
-  });
-
   /* Horario de Ecuador: avisa si está cerrado, sin impedir el pedido */
   function horario() {
     const h = S.horario, min = (x) => { const [a, b] = x.split(":"); return a * 60 + +b; };
