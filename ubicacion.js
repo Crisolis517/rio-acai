@@ -48,14 +48,15 @@
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(mapa);
     mapa.on("click", (e) => { poner(e.latlng); decir("Listo. Puedes mover el pin si hace falta."); });
   }
+  const verMapa = () => lienzo.scrollIntoView({ block: "center", behavior: "instant" }); // que la barra de abajo no lo tape
   const sinMapa = () => decir("No se pudo abrir el mapa. Escribe tu dirección abajo.");
 
   mano.addEventListener("click", async () => {
-    try { await abrir(); if (!pin) decir("Toca el mapa en el lugar de entrega."); } catch { sinMapa(); }
+    try { await abrir(); verMapa(); if (!pin) decir("Toca el mapa en el lugar de entrega."); } catch { sinMapa(); }
   });
   gps.addEventListener("click", async () => {
     gps.disabled = true; decir("Buscando tu ubicación");
-    try { await abrir(); } catch { gps.disabled = false; return sinMapa(); }
+    try { await abrir(); verMapa(); } catch { gps.disabled = false; return sinMapa(); }
     const falla = (e) => {
       gps.disabled = false;
       decir(e && e.code === 1 ? "No hay permiso para ver tu ubicación. Toca el mapa en el lugar de entrega." : "No pudimos ubicarte. Toca el mapa en el lugar de entrega.");

@@ -18,6 +18,8 @@ window.SITE = {
     { nombre: "Guano", centro: [-1.6078, -78.6400], km: 3.5 },
     { nombre: "Chambo", centro: [-1.7321, -78.5951], km: 3 },
   ],
+  /* Horario de atención, todos los días. Fuera de él la página avisa que está cerrado */
+  horario: { abre: "10:30", cierra: "19:30", zona: "America/Guayaquil" },
   precioEmpaque: 0.25,
   precioToppingAdicional: 0.5,
 

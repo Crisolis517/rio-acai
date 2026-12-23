@@ -42,7 +42,7 @@
 </header>
 
 <main>
-  <section id="inicio" class="cine" style="--altura: 640svh" aria-label="Apertura" data-tono="claro">
+  <section id="inicio" class="cine" aria-label="Apertura" data-tono="claro">
     <div class="cine-palco">
       <picture>
         <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="assets/frames/poster-movil.jpg">
@@ -92,30 +92,32 @@
     </div>
   </section>
 
-  <section id="pedido" class="secao secao--pedido" data-secao="pedido">
+  <section class="secao secao--pedido" data-secao="pedido">
     <svg class="ola" viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="ola-mueve"><path class="ola-fondo" d="M0 40 Q150 -8 300 40 T600 40 T900 40 T1200 40 T1500 40 T1800 40 T2100 40 T2400 40 T2700 40 T3000 40 T3300 40 T3600 40 V82 H0 Z"/><path class="ola-linea" d="M0 40 Q150 -8 300 40 T600 40 T900 40 T1200 40 T1500 40 T1800 40 T2100 40 T2400 40 T2700 40 T3000 40 T3300 40 T3600 40"/></g></svg>
     <div class="contem">
-      <div class="pedido-cabeza" data-revelar>
-        <h2>Arma tu pedido</h2>
-        <p class="igual"><strong>Las tres bases cuestan lo mismo.</strong> Los precios ya incluyen IVA.</p>
-      </div>
-      <form class="armador" id="armador" autocomplete="off">
+      <form class="armador" id="armador" autocomplete="off" data-paso="1"><span class="ancla" id="pedido"></span>
+        <div class="pedido-barra">
+          <h2>Arma tu pedido</h2><p class="paso-n" id="paso-n">Paso 1 de 5</p>
+          <ol class="etapas" id="etapas"><li><button type="button" data-ir="1"><b>1</b> Vaso</button></li><li><button type="button" data-ir="2"><b>2</b> Toppings</button></li><li><button type="button" data-ir="3"><b>3</b> Extras</button></li><li><button type="button" data-ir="4"><b>4</b> Resumen</button></li><li><button type="button" data-ir="5"><b>5</b> Entrega</button></li></ol>
+        </div>
         <div class="vista">
           <div class="vista-fotos" id="vista"><img id="foto" src="assets/img/vasos/bowl-miti.webp" alt="Mediano (bowl) de Miti-Miti" width="900" height="1200" loading="lazy"></div>
           <p class="nota vista-nota">Imagen de referencia. Tu vaso lleva los toppings que elijas.</p>
         </div>
 
         <div class="pasos">
-          <fieldset class="paso">
-            <legend><span class="num">1</span>Elige tu base</legend>
+          <div class="paso" data-n="1"><h3 tabindex="-1">Elige tu vaso</h3>
+          <p class="cerrado" hidden></p>
+          <fieldset class="grupo">
+            <legend>Base</legend>
             <div class="opciones opciones--3">
               <label class="opcion"><input type="radio" name="base" value="acai" data-nombre="Açaí"><i class="muestra muestra--acai"></i><span>Açaí<small>Solo Açaí</small></span></label>
               <label class="opcion"><input type="radio" name="base" value="yogur" data-nombre="Yogur Griego"><i class="muestra muestra--yogur"></i><span>Yogur Griego<small>Solo Yogur Griego</small></span></label>
-              <label class="opcion"><input type="radio" name="base" value="miti" data-nombre="Miti-Miti" checked><i class="muestra muestra--miti"></i><span>Miti-Miti<small>Mitad Açaí, mitad Yogur Griego</small><em class="favorito"><svg class="estrella" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.600l2.500 5.300 5.800.7-4.300 4 1.100 5.700L10 14.500l-5.100 2.800L6 11.600l-4.300-4 5.800-.7z"/></svg>El favorito</em></span></label>
+              <label class="opcion"><input type="radio" name="base" value="miti" data-nombre="Miti-Miti" checked><i class="muestra muestra--miti"></i><span>Miti-Miti<small>Mitad y mitad</small><em class="favorito"><svg class="estrella" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.600l2.500 5.300 5.800.7-4.300 4 1.100 5.700L10 14.500l-5.100 2.800L6 11.600l-4.300-4 5.800-.7z"/></svg>El favorito</em></span></label>
             </div>
           </fieldset>
-          <fieldset class="paso">
-            <legend><span class="num">2</span>Elige tu tamaño</legend>
+          <fieldset class="grupo">
+            <legend>Tamaño</legend>
             <div class="tamanos">
               <label class="tamano"><input type="radio" name="tamano" value="grande" data-nombre="Grande" data-precio="6.00" data-incluye="6">
                 <span class="tam-n">Grande</span>
@@ -134,16 +136,16 @@
                 <span class="tam-t"><b>3</b> toppings</span>
                 <span class="precio" aria-label="2 dólares con 95"><b>2</b><sup>95</sup></span></label>
             </div>
-            <p class="nota">Cada vaso suma 0,25 por el empaque para llevar.</p>
-          </fieldset>
-          <fieldset class="paso">
-            <legend><span class="num">3</span>Elige tus toppings</legend>
-            <div class="incluye"><p id="incluye"><strong>Tu mediano (bowl) incluye 5 toppings</strong></p><p id="sugerencia"></p><div class="puntos" id="puntos" aria-hidden="true"></div><p class="cuenta" id="cuenta" aria-live="polite">Cada adicional cuesta 50 centavos</p></div>
+            <p class="nota">Las tres bases cuestan lo mismo. IVA incluido. Cada vaso suma 0,25 por el empaque.</p>
+          </fieldset></div>
+          <div class="paso" data-n="2"><h3 tabindex="-1">Elige tus toppings</h3>
+            <p class="nota" id="sugerencia"></p>
+            <div class="incluye"><p id="incluye"><strong>0 de 5 toppings</strong></p><div class="puntos" id="puntos" aria-hidden="true"></div><p class="cuenta" id="cuenta" aria-live="polite"></p></div>
             <div id="toppings"><noscript><p>Pregúntanos por WhatsApp qué toppings hay hoy.</p></noscript></div>
-          </fieldset>
-          <fieldset class="paso">
-            <legend><span class="num">4</span>Complementa tu pedido</legend>
-            <p class="fijo"><span>Empaque para llevar<small>Siempre incluido en pedidos web</small></span><span class="preco">0,25</span></p>
+          </div>
+          <div class="paso" data-n="3"><h3 tabindex="-1">¿Quieres algo más?</h3>
+            <p class="nota">Es opcional. Puedes seguir sin elegir nada.</p>
+            <div class="extras">
             <div class="proteina">
               <img src="assets/img/proteina-iso100.webp" alt="Tarro de proteína Dymatize ISO100 Hydrolyzed sabor vainilla" width="1200" height="900" loading="lazy">
               <p class="prot-t">Proteína Dymatize ISO100, sabor vainilla<small>100% aislado de proteína de suero. Máximo un scoop completo por vaso</small></p>
@@ -158,39 +160,47 @@
               <div class="bebida"><label><img src="assets/img/guitig-botella.webp" alt="Botella de agua mineral con gas Güitig" width="800" height="1000" loading="lazy"><input type="checkbox" name="bebida" value="guitig" data-nombre="Güitig" data-precio="1"><span class="beb-n">Güitig<small>Agua mineral con gas</small></span><span class="preco">1,00</span></label>
                 <div class="temp" role="group" aria-label="Temperatura de Güitig"><label><input type="radio" name="temp-guitig" value="helada" checked><span>Helada</span></label><label><input type="radio" name="temp-guitig" value="al ambiente"><span>Al ambiente</span></label></div></div>
             </div>
-          </fieldset>
-          <fieldset class="paso" id="resumen-paso">
-            <legend><span class="num">5</span>Resumen y pago</legend>
-            <div class="recibo" id="recibo" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="paso" data-n="4" id="resumen-paso"><h3 tabindex="-1">Revisa tu pedido</h3>
+            <div class="recibo" id="recibo"></div>
             <button type="button" class="botao botao--secundario otro" id="otro">Agregar otro vaso</button>
-            <div class="envio" id="envio" role="group" aria-labelledby="t-envio">
-              <p class="envio-t" id="t-envio">Datos de entrega</p>
+            <p class="pago"><strong>Pago por transferencia.</strong> Te enviamos las cuentas de los bancos por WhatsApp. El envío lo pagas tú, aparte.</p>
+          </div>
+          <div class="paso" data-n="5"><h3 tabindex="-1">¿Quién recibe y dónde?</h3>
+            <p class="cerrado" hidden></p>
+            <div class="envio" id="envio">
+              <div class="envio-datos">
               <div class="envio-persona">
                 <div class="campo"><label for="envio-nombre">Nombre de quien recibe</label><input id="envio-nombre" type="text" maxlength="80" autocomplete="name" required aria-describedby="envio-falta"></div>
                 <div class="campo"><label for="envio-tel">Teléfono de quien recibe</label><input id="envio-tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="099 123 4567" required aria-describedby="envio-falta"></div>
               </div>
-              <p class="envio-sub">Ubicación <small>Opcional</small></p>
+              <div class="campo"><label for="envio-ref" id="envio-ref-t">Dirección y referencia</label><input id="envio-ref" type="text" maxlength="200" autocomplete="off" placeholder="Calle, número, casa blanca" aria-describedby="envio-falta"></div>
+              <p class="nota">Tus datos solo se agregan a tu mensaje de WhatsApp. Esta página no los guarda.</p>
+              </div>
+              <div class="envio-lugar">
+              <p class="envio-sub">Ubicación en el mapa <small>Opcional</small></p>
               <div class="envio-botones"><button type="button" class="botao botao--secundario" id="envio-gps">Usar mi ubicación</button><button type="button" class="botao botao--secundario" id="envio-mano">Elegir en el mapa</button></div>
               <p class="envio-estado" id="envio-estado" role="status"></p>
               <div class="envio-mapa" id="envio-mapa" hidden></div>
               <p class="envio-zona" id="envio-zona" role="status" hidden>Este punto parece estar fuera de Riobamba, Guano y Chambo. Puedes enviar el pedido y te confirmamos por WhatsApp si llegamos.</p>
               <button type="button" class="link envio-quitar" id="envio-quitar" hidden>Quitar mi ubicación</button>
-              <div class="campo"><label for="envio-ref" id="envio-ref-t">Dirección y referencia</label><input id="envio-ref" type="text" maxlength="200" autocomplete="off" placeholder="Calle, número, casa blanca" aria-describedby="envio-falta"></div>
-              <p class="nota">Tus datos solo se agregan a tu mensaje de WhatsApp. Esta página no los guarda.</p>
+              </div>
             </div>
-            <p class="pago"><strong>Pago por transferencia.</strong> Te enviamos las cuentas de los bancos por WhatsApp.</p>
-            <p class="aviso"><strong>Se abrirá WhatsApp con tu pedido escrito.</strong> El costo del envío lo pagas tú, aparte.</p>
             <p class="envio-falta" id="envio-falta" role="alert"></p>
-            <a class="botao botao--grande" id="enviar" href="https://wa.me/593969148327?text=%C2%A1Hola%2C%20R%C3%ADo%20A%C3%A7a%C3%AD%21%20Vengo%20de%20su%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta%3A" target="_blank" rel="noopener">Enviar pedido al WhatsApp de Río Açaí</a>
-          </fieldset>
+            <p class="aviso"><strong>Se abrirá WhatsApp con tu pedido escrito.</strong> Solo tienes que tocar enviar.</p>
+          </div>
         </div>
 
         <div class="resumen">
-          <p class="resumen-texto" id="resumen">Mediano (bowl), base Miti-Miti</p>
-          <p class="resumen-total"><span id="total">$5,20</span></p>
-          <a class="botao" href="#resumen-paso">Ver resumen</a>
+          <button type="button" class="botao botao--secundario atras" id="atras" aria-label="Volver al paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Atrás</span></button>
+          <img class="mini" id="mini" src="assets/img/vasos/bowl-miti.webp" alt="" width="900" height="1200">
+          <p class="resumen-texto"><span id="resumen">Mediano (bowl), Miti-Miti</span><b id="total">$5,20</b></p>
+          <button type="button" class="botao" id="siguiente">Elegir toppings</button>
+          <a class="botao" id="enviar" href="https://wa.me/593969148327?text=%C2%A1Hola%2C%20R%C3%ADo%20A%C3%A7a%C3%AD%21%20Vengo%20de%20su%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta%3A" target="_blank" rel="noopener">Enviar pedido</a>
         </div>
       </form>
+      <dialog class="aviso-pedido" id="aviso-pedido" aria-labelledby="aviso-t"><h3 id="aviso-t"></h3><div id="aviso-x"></div><div class="aviso-acciones" id="aviso-acciones"></div></dialog>
     </div>
   </section>
 
