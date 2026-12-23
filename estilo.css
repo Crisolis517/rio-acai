@@ -630,8 +630,7 @@ html:not(.js) .envio, .envio [hidden] { display: none; }
 .aviso-volver { justify-self: center; min-height: 44px; background: none; border: 0; font: inherit; font-size: 16px; cursor: pointer; }
 
 /* ═══════════ Pedido paso a paso: cada paso cabe en una pantalla ═══════════ */
-.cine { height: 540svh; }
-@media (max-width: 760px), (max-aspect-ratio: 1/1) { .cine { height: 420svh; } }
+.cine { height: 640svh; }
 .secao--pedido { padding-top: var(--e7); }
 .armador { --barra: 68px; position: relative; display: grid; grid-template-columns: clamp(220px, 25vw, 340px) minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0 clamp(28px, 4vw, 56px); min-height: calc(100svh - var(--topo)); }
 .ancla { position: absolute; top: 0; scroll-margin-top: -24px; }
