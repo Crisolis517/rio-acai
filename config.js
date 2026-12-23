@@ -20,6 +20,8 @@ window.SITE = {
   ],
   /* Horario de atención, todos los días. Fuera de él la página avisa que está cerrado */
   horario: { abre: "10:30", cierra: "19:30", zona: "America/Guayaquil" },
+  /* Tamaños que no llevan proteína */
+  sinProteina: ["infantil"],
   precioEmpaque: 0.25,
   precioToppingAdicional: 0.5,
 

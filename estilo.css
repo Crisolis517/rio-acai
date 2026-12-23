@@ -789,3 +789,5 @@ html:not(.js) :is(.etapas, .paso-n, .atras, #siguiente, .resumen-texto, .mini) {
 .giro-centro .giro { width: min(100%, 520px, calc((100svh - var(--topo) - 220px) * .75)); max-height: none; }
 .giro-centro .nota { margin: var(--e2) 0 0; font-size: 15px; }
 .giro-centro .giro-control { width: min(100%, 360px); margin: var(--e2) 0 0; gap: 0; }
+.proteina[hidden] { display: none; }
+.extras--solo { grid-template-columns: minmax(0, 560px); }

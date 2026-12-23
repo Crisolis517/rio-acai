@@ -30,6 +30,7 @@
 
   const nombreDe = (v) => v.tam.dataset.nombre;
   function calcular(v) {
+    if (S.sinProteina.includes(v.tam)) v.prot = ""; // el Infantil nunca lleva ni cobra proteína
     const b = opcion("base", v.base), t = opcion("tamano", v.tam), p = v.prot && opcion("proteina", v.prot);
     const incluye = +t.dataset.incluye, extra = v.orden.slice(incluye);
     const lineas = [[`${t.dataset.nombre}, base ${b.dataset.nombre}`, +t.dataset.precio]];
@@ -140,6 +141,9 @@
       const g = +p.dataset.grupo, hay = f.querySelectorAll(`[name=topping][data-grupo="${g}"]:checked`).length;
       p.textContent = hay ? `${hay} ${hay > 1 ? "elegidos" : "elegido"}` : `Sugerido: ${[a, b, c][g]}`;
     });
+    const sinProt = S.sinProteina.includes(k);
+    f.querySelector(".proteina").hidden = sinProt; $("sin-proteina").hidden = !sinProt; $("extras").classList.toggle("extras--solo", sinProt);
+    if (sinProt) f.querySelectorAll("[name=proteina]").forEach((i) => (i.checked = false));
     const pts = $("puntos"); pts.textContent = "";
     for (let i = 0; i < Math.max(v.incluye, orden.length); i++) pts.append(el("i", i < orden.length ? (i < v.incluye ? "si" : "mas") : ""));
     const n = v.extra.length, falta = v.incluye - orden.length;
